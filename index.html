@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WiFi QR Code Generator (Printable Sign) — Free & Private</title>
+  <meta name="description" content="Generate a WiFi QR code and printable WiFi sign (A4/Letter). 100% client-side: your WiFi password never leaves your browser." />
+  <meta name="keywords" content="wifi qr code generator, printable wifi sign, wifi qr sign, wifi password sign" />
+
+  <meta property="og:title" content="WiFi QR Code Generator (Printable Sign)" />
+  <meta property="og:description" content="Free, private WiFi QR code generator with a print-ready sign." />
+  <meta property="og:type" content="website" />
+
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="brand__title">WiFi QR Sign Generator</div>
+        <div class="brand__subtitle">Printable Wi‑Fi QR codes for cafes, Airbnbs, events — private & simple.</div>
+      </div>
+      <div class="topbar__actions">
+        <a class="btn btn--ghost" href="#templates" id="ctaTop">Premium templates</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container layout" role="main">
+    <section class="panel" aria-labelledby="formTitle">
+      <h1 id="formTitle">Create your Wi‑Fi QR code</h1>
+
+      <form id="wifiForm" class="form" autocomplete="off">
+        <div class="field">
+          <label for="ssid">Network name (SSID)</label>
+          <input id="ssid" name="ssid" type="text" inputmode="text" placeholder="e.g., CafeGuestWiFi" required />
+          <div class="hint">This is the Wi‑Fi name people see on their phone/laptop.</div>
+        </div>
+
+        <div class="field">
+          <label for="security">Security</label>
+          <select id="security" name="security">
+            <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+            <option value="WEP">WEP</option>
+            <option value="nopass">None (open network)</option>
+          </select>
+          <div class="hint">Most networks are WPA.</div>
+        </div>
+
+        <div class="field" id="passwordField">
+          <label for="password">Password</label>
+          <div class="inline">
+            <input id="password" name="password" type="password" inputmode="text" placeholder="Wi‑Fi password" />
+            <button class="btn btn--small btn--ghost" type="button" id="togglePw" aria-pressed="false">Show</button>
+          </div>
+          <div class="hint">Tip: you can still hide the password on the printed sign.</div>
+        </div>
+
+        <div class="field">
+          <label class="check">
+            <input id="showPasswordOnSign" type="checkbox" />
+            <span>Show password on sign</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="headline">Sign title</label>
+          <input id="headline" name="headline" type="text" value="Scan to join Wi‑Fi" />
+          <div class="hint">Optional. Keep it short and readable.</div>
+        </div>
+
+        <div class="field">
+          <label for="paper">Paper size</label>
+          <select id="paper" name="paper">
+            <option value="letter" selected>US Letter</option>
+            <option value="a4">A4</option>
+          </select>
+          <div class="hint">Affects print sizing.</div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" type="button" id="printBtn">Print sign</button>
+          <button class="btn btn--ghost" type="button" id="copyBtn">Copy QR text</button>
+          <button class="btn btn--ghost" type="reset" id="resetBtn">Reset</button>
+        </div>
+
+        <p class="privacy" id="privacy">
+          <strong>Privacy:</strong> Your WiFi password never leaves your browser. This tool runs 100% on your device.
+        </p>
+      </form>
+
+      <details class="details">
+        <summary>Advanced</summary>
+        <div class="field">
+          <label class="check">
+            <input id="hidden" type="checkbox" />
+            <span>Hidden network</span>
+          </label>
+          <div class="hint">Only enable if your network is hidden (SSID not broadcast).</div>
+        </div>
+
+        <div class="field">
+          <label for="ecc">QR error correction</label>
+          <select id="ecc" name="ecc">
+            <option value="L">L (7%)</option>
+            <option value="M">M (15%)</option>
+            <option value="Q">Q (25%)</option>
+            <option value="H" selected>H (30%)</option>
+          </select>
+          <div class="hint">Higher correction is more durable but makes the QR denser. H is usually fine for printing.</div>
+        </div>
+      </details>
+
+      <section class="templates" id="templates" aria-label="Premium templates">
+        <h2>Want nicer designs?</h2>
+        <p>Grab the premium printable template pack (table tents, posters, modern styles) and drop your QR code in.</p>
+        <a class="btn" href="https://gumroad.com/l/your-premium-pack" target="_blank" rel="noopener">View premium templates on Gumroad</a>
+        <p class="hint">(Placeholder link — add your Gumroad URL when ready.)</p>
+      </section>
+    </section>
+
+    <section class="panel" aria-labelledby="previewTitle">
+      <div class="previewHeader">
+        <h2 id="previewTitle">Preview</h2>
+        <div class="previewHeader__right">
+          <span class="badge" id="statusBadge" aria-live="polite">Ready</span>
+        </div>
+      </div>
+
+      <div class="signWrap" id="signWrap">
+        <article class="sign" id="sign" aria-label="Printable WiFi sign">
+          <div class="sign__header">
+            <div class="sign__headline" id="signHeadline">Scan to join Wi‑Fi</div>
+            <div class="sign__sub">Open your camera or QR scanner</div>
+          </div>
+
+          <div class="sign__body">
+            <div class="qr" id="qrcode" aria-label="WiFi QR code"></div>
+
+            <div class="sign__info">
+              <div class="kv">
+                <div class="kv__k">Network</div>
+                <div class="kv__v" id="signSsid">—</div>
+              </div>
+              <div class="kv" id="pwRow">
+                <div class="kv__k">Password</div>
+                <div class="kv__v mono" id="signPassword">—</div>
+              </div>
+              <div class="kv">
+                <div class="kv__k">Security</div>
+                <div class="kv__v" id="signSecurity">WPA</div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="sign__footer">
+            <div class="small">Generated locally • No data sent</div>
+          </footer>
+        </article>
+      </div>
+
+      <div class="qrText">
+        <div class="qrText__label">QR text (WIFI: format)</div>
+        <pre class="qrText__value" id="qrValue" tabindex="0">—</pre>
+        <div class="hint">If you use another QR generator, paste this exact text.</div>
+      </div>
+
+      <div class="printHint">
+        <strong>Printing tip:</strong> Use “Fit to page” or “Scale: 100%”. For best scanning, print on matte paper.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <div class="footer__title">WiFi QR Sign Generator</div>
+        <div class="footer__small">Free tool • Client-side • Printable</div>
+      </div>
+      <div class="footer__small">© <span id="year"></span></div>
+    </div>
+  </footer>
+
+  <script src="./assets/vendor/qrcode.min.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

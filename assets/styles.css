@@ -1,0 +1,195 @@
+:root{
+  --bg:#0b1220;
+  --panel:#0f1a2f;
+  --panel2:#0c162a;
+  --text:#e7eefc;
+  --muted:#a7b6d6;
+  --border:rgba(255,255,255,.12);
+  --accent:#67e8f9;
+  --accent2:#a78bfa;
+  --danger:#fb7185;
+  --ok:#4ade80;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+
+  /* Sign sizing */
+  --paper-width: 8.5in;
+  --paper-height: 11in;
+  --paper-padding: 0.6in;
+  --qr-size: 3.0in;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1200px 600px at 10% 0%, rgba(103,232,249,.16), transparent 50%),
+              radial-gradient(900px 600px at 80% 20%, rgba(167,139,250,.14), transparent 55%),
+              var(--bg);
+  color:var(--text);
+}
+
+a{color:inherit}
+
+.skip{
+  position:absolute;
+  left:-999px;top:auto;width:1px;height:1px;overflow:hidden;
+}
+.skip:focus{left:12px;top:12px;width:auto;height:auto;z-index:1000;background:#fff;color:#000;padding:10px;border-radius:8px}
+
+.container{max-width:1120px;margin:0 auto;padding:20px}
+
+.topbar{position:sticky;top:0;background:rgba(11,18,32,.72);backdrop-filter: blur(10px);border-bottom:1px solid var(--border);z-index:10}
+.topbar__inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand__title{font-weight:800;letter-spacing:.2px}
+.brand__subtitle{color:var(--muted);font-size:13px;margin-top:4px;max-width:560px}
+
+.layout{display:grid;grid-template-columns: 1fr;gap:16px}
+@media (min-width: 980px){
+  .layout{grid-template-columns: 420px 1fr;align-items:start}
+}
+
+.panel{
+  background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow: var(--shadow);
+  padding:18px;
+}
+
+h1{font-size:22px;margin:0 0 12px}
+h2{font-size:18px;margin:0 0 10px}
+
+.form{display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:8px}
+label{font-weight:650}
+input,select{
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 12px;
+  color:var(--text);
+  outline:none;
+}
+input::placeholder{color:rgba(231,238,252,.5)}
+input:focus,select:focus{border-color: rgba(103,232,249,.55);box-shadow: 0 0 0 3px rgba(103,232,249,.12)}
+
+.hint{color:var(--muted);font-size:12.5px;line-height:1.35}
+
+.inline{display:flex;gap:8px;align-items:center}
+.inline > input{flex:1}
+
+.check{display:flex;gap:10px;align-items:center;font-weight:550}
+.check input{width:18px;height:18px}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
+
+.btn{
+  background: linear-gradient(135deg, rgba(103,232,249,.95), rgba(167,139,250,.95));
+  color:#06101f;
+  border:none;
+  border-radius:12px;
+  padding:10px 12px;
+  font-weight:750;
+  cursor:pointer;
+}
+.btn:active{transform: translateY(1px)}
+.btn--ghost{
+  background: rgba(255,255,255,.05);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn--small{padding:8px 10px;border-radius:10px;font-weight:700}
+
+.privacy{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+.details{margin-top:10px;border:1px solid var(--border);border-radius:12px;padding:10px;background:rgba(0,0,0,.08)}
+.details summary{cursor:pointer;font-weight:700}
+.details[open]{background:rgba(0,0,0,.12)}
+.details > *:not(summary){margin-top:10px}
+
+.templates{margin-top:16px;border-top:1px solid var(--border);padding-top:14px}
+
+.previewHeader{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.badge{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--muted)}
+.badge--ok{border-color:rgba(74,222,128,.45);color:rgba(74,222,128,.95)}
+.badge--warn{border-color:rgba(251,113,133,.45);color:rgba(251,113,133,.95)}
+
+.signWrap{display:flex;justify-content:center}
+.sign{
+  width: min(100%, 680px);
+  background:#fff;
+  color:#0b1220;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid rgba(0,0,0,.1);
+}
+.sign__header{padding:18px 18px 10px;border-bottom:1px solid rgba(0,0,0,.08)}
+.sign__headline{font-size:22px;font-weight:900;letter-spacing:.2px}
+.sign__sub{margin-top:4px;color:#334155;font-size:13px}
+
+.sign__body{display:grid;grid-template-columns: 1fr;gap:14px;padding:18px}
+@media (min-width: 680px){
+  .sign__body{grid-template-columns: auto 1fr;align-items:center}
+}
+
+.qr{
+  width: 240px;height: 240px;
+  display:flex;align-items:center;justify-content:center;
+  padding:10px;
+  border-radius:12px;
+  border:1px solid rgba(0,0,0,.08);
+  background:#fff;
+}
+.qr canvas,.qr img{width:100% !important;height:100% !important}
+
+.sign__info{display:flex;flex-direction:column;gap:10px}
+.kv{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.kv__k{min-width:90px;color:#475569;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.7px}
+.kv__v{font-size:18px;font-weight:900}
+.mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+
+.sign__footer{padding:12px 18px;border-top:1px solid rgba(0,0,0,.08);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.small{font-size:12px;color:#475569}
+
+.qrText{margin-top:14px}
+.qrText__label{color:var(--muted);font-size:12.5px;margin-bottom:6px}
+.qrText__value{
+  margin:0;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:rgba(0,0,0,.12);
+  color:var(--text);
+  overflow:auto;
+}
+
+.printHint{margin-top:12px;color:var(--muted);font-size:13px;line-height:1.35}
+
+.footer{border-top:1px solid var(--border);margin-top:18px}
+.footer__inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.footer__title{font-weight:850}
+.footer__small{color:var(--muted);font-size:12.5px}
+
+/* Print */
+@page { size: letter; margin: 0.5in; }
+
+@media print{
+  :root{ --bg:#fff; }
+  body{ background:#fff; color:#000 }
+  .topbar, .footer, .panel:first-child, .qrText, .printHint, .skip{ display:none !important }
+  .container{ max-width:none; padding:0 }
+  .layout{ display:block }
+  .panel{ border:none; box-shadow:none; padding:0; background:none }
+
+  /* Fit sign to paper */
+  #sign{
+    width: auto;
+    max-width: none;
+    border: none;
+    border-radius: 0;
+  }
+
+  /* Remove preview centering constraints */
+  .signWrap{ justify-content: stretch }
+}
